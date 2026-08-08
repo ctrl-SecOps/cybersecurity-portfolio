@@ -48,3 +48,38 @@ of the host as a pivot point for further attacks.
   inbound connections to non-standard high ports
 - Deploy host-based intrusion detection to catch unauthorized listening 
   services in the future
+  
+### 5.1 Apache Tomcat AJP Connector Request Injection — Ghostcat (Port 8009)
+
+**Severity**: Critical (CVSS v3.0: 9.8)
+**CVE**: CVE-2020-1745
+**Tool**: Nessus (Plugin ID #134862) — corroborates Nmap detection of AJP 
+service on port 8009
+
+**Description**:
+A file read/inclusion vulnerability exists in the Apache JServ Protocol 
+(AJP) connector. A remote, unauthenticated attacker can exploit this to 
+read arbitrary web application files from the server. Where the server 
+also allows file uploads, an attacker could chain this with a malicious 
+JavaServer Pages (JSP) file upload to achieve remote code execution (RCE).
+
+**Evidence**:
+Nessus successfully exploited the vulnerability by sending a crafted AJP 
+request to the target and confirmed the file read was achievable, 
+demonstrating the connector accepts unauthenticated requests capable of 
+reaching internal application files.
+
+**Impact**:
+An attacker could read sensitive configuration files, source code, or 
+credentials stored in web application files without authentication. If 
+combined with a file upload vulnerability elsewhere on the server, this 
+escalates to full remote code execution — giving an attacker complete 
+control of the application server.
+
+**Remediation**:
+- Upgrade Apache Tomcat to a patched version: 7.0.100, 8.5.51, 9.0.31, 
+  or later
+- If the AJP connector is not required, disable it entirely
+- Where AJP must remain enabled, restrict access to trusted internal 
+  hosts only via firewall rules, and enable the `requiredSecret` 
+  authentication attribute
