@@ -9,7 +9,7 @@ No unauthorized systems were accessed.
 
 ## About Me
 Cybersecurity Consultant with hands-on experience in vulnerability assessment, 
-penetration testing, and network security. Currently working towards CompTIA Security+.
+penetration testing, and network security. 
 
 
 ## Tools Used
@@ -17,7 +17,6 @@ penetration testing, and network security. Currently working towards CompTIA Sec
 - Nessus Essentials
 - Metasploit Framework
 - Wireshark
-- [Add others as you build them out]
 
 ## Projects
 
@@ -25,7 +24,7 @@ penetration testing, and network security. Currently working towards CompTIA Sec
 **Objective**: Identify and document vulnerabilities on a deliberately vulnerable VM
 - [Scan Report (PDF/MD)](./project-01-metasploitable2/report.md)
 - **Tools**: Nessus, Nmap
-- **Key findings**: [1-2 line summary, e.g. "Identified 12 vulnerabilities including 
+- **Key findings**: Identified 12 vulnerabilities including 
   outdated FTP service with anonymous login enabled"]
 - **Skills demonstrated**: Vulnerability scanning, CVSS scoring, remediation planning
 
