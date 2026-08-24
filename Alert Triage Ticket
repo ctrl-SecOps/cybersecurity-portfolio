@@ -1,0 +1,48 @@
+## Alert Triage Ticket
+
+**Ticket ID**: SOC-2026-00212
+**Date/Time**: 2026-08-24 06:49 AM
+**Analyst**: Peter Victory Obioha
+**Severity (as flagged)**: High
+**Alert Source**: SSH Authentication Log (auth.log) via Splunk
+
+### 1. Alert Summary
+Multiple failed SSH login attempts (1,133) detected against user 
+"msfadmin" from source IP 192.168.211.5, followed by a successful 
+authentication from the same source.
+
+### 2. Initial Triage Data
+- **Affected user**: msfadmin
+- **Source IP**: 192.168.211.5
+- **Target host**: 192.168.211.3
+- **Timestamp(s)**: Attack burst ending ~2026-08-24 06:49:40 AM
+- **Number of occurrences**: 1,133 failed, 2 successful
+
+### 3. Investigation Steps Taken
+- Queried Splunk for all "Failed password" events, aggregated by user 
+  and source IP
+- Confirmed high-volume, single-source, single-target pattern consistent 
+  with automated brute-force
+- Queried "Accepted password" events to determine if the attack succeeded
+- Confirmed successful login from the same source IP immediately 
+  following the failed attempts
+
+### 4. Findings
+Source IP 192.168.211.5 generated 1,133 failed login attempts against 
+account "msfadmin" before successfully authenticating. This confirms 
+account compromise via brute-force/weak credential exploitation.
+
+### 5. Verdict
+☐ False Positive
+☐ True Positive — Benign
+☒ True Positive — Requires Escalation — Confirmed account compromise
+
+### 6. Recommended Action
+- Immediately reset the msfadmin account password
+- Treat host as compromised pending further investigation
+- Block source IP 192.168.211.5 at firewall
+- Review for any further activity/lateral movement from this account
+
+### 7. Disposition
+Escalated for password reset and host isolation. Recommend implementing 
+account lockout policy to prevent recurrence.
