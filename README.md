@@ -41,4 +41,29 @@ penetration testing, and network security.
 - **Tools**: Wireshark
 - **Skills demonstrated**: Packet analysis, threat detection
 
-## Repository Structure
+### 04 - SOC Investigation: Failed-Login / Password-Spray Detection
+**Objective**: Detect and investigate a brute-force/password-spray attack 
+against SSH authentication using Splunk, from raw log ingestion through 
+confirmed compromise
+
+- [Full Writeup](./project-04-password-spray-investigation/report.md)
+- **Tools**: Splunk, Hydra, SPL (Search Processing Language)
+- **Key findings**: Identified 1,133 failed SSH login attempts against a 
+  single account from a single source IP, followed by a successful login 
+  from the same source — confirming a brute-force compromise via weak 
+  default credentials
+- **Skills demonstrated**: SIEM log analysis, field extraction (regex), 
+  detection query writing, SOC Tier 1 triage and ticket documentation
+
+  ### 05 - IDOR & SSRF: Vulnerable Code, Exploitation & Remediation
+**Objective**: Build, exploit, and remediate two high-impact OWASP Top 10 
+vulnerabilities (Broken Access Control / IDOR and Server-Side Request 
+Forgery) in custom-built lab applications
+
+- [Full Writeup](./project-05-idor-ssrf/report.md)
+- **Tools**: Python, Flask, curl
+- **Key findings**: Demonstrated unauthorized cross-user data access via 
+  IDOR, and internal service exposure via SSRF (the same vulnerability 
+  class behind the 2019 Capital One breach) — both fixed and verified
+- **Skills demonstrated**: Secure code review, access control testing, 
+  vulnerability remediation, secure coding practices
